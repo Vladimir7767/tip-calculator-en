@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tip Calculator Online — Calculate and Split Tips Easily</title>
+<meta name="description" content="Free online tip calculator. Quickly calculate the tip percentage and split the bill among friends instantly in 1 click. No registration required.">
+<style>
+:root{--primary:#2563eb;--primary-hover:#1d4ed8;--bg:#f8fafc;--card-bg:#ffffff;--text:#0f172a;--text-muted:#64748b;--border:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.wrapper{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:24px;width:100%;max-width:440px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);text-align:center}
+h1{font-size:22px;font-weight:700;margin-bottom:8px;text-align:center}
+.subtitle{font-size:14px;color:var(--text-muted);text-align:center;margin-bottom:24px}
+.group{margin-bottom:18px;text-align:left}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+input{width:100%;padding:12px;border:1px solid var(--border);border-radius:10px;font-size:16px;transition:border 0.2s;background:#fff;color:var(--text)}
+input:focus{border-color:var(--primary);outline:none}
+.tip-buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:8px}
+.tip-btn{background:var(--bg);border:1px solid var(--border);padding:10px;font-size:14px;font-weight:600;border-radius:8px;cursor:pointer;transition:all 0.2s;color:var(--text)}
+.tip-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn{width:100%;background:var(--primary);color:#fff;border:none;padding:14px;font-size:16px;font-weight:700;border-radius:10px;cursor:pointer;transition:background 0.2s;margin-top:8px}
+.btn:hover{background:var(--primary-hover)}
+.results{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:24px;display:none;text-align:left}
+.res-row{display:flex;justify-content:space-between;padding:8px 0;font-size:15px;border-bottom:1px dashed var(--border)}
+.res-row:last-child{border-bottom:none}
+.res-val{font-weight:700;color:var(--primary)}
+.res-total{font-size:16px;font-weight:700}
+.ad{display:none;margin-top:15px;min-height:90px;text-align:center;justify-content:center;align-items:center}
+.seo-text{font-size:12px;color:var(--text-muted);margin-top:24px;text-align:justify;line-height:1.4;border-top:1px solid var(--border);padding-top:16px;display:none}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<h1>Tip Calculator</h1>
+<div class="subtitle">Quickly calculate and split the bill with friends</div>
+<div class="group">
+<label for="bill">Bill Amount</label>
+<input type="number" id="bill" placeholder="0.00" min="0" step="0.01" inputmode="decimal">
+</div>
+<div class="group">
+<label>Tip Percentage</label>
+<div class="tip-buttons">
+<button class="tip-btn" onclick="selectTip(event,10)">10%</button>
+<button class="tip-btn" onclick="selectTip(event,15)">15%</button>
+<button class="tip-btn" onclick="selectTip(event,20)">20%</button>
+<button class="tip-btn active" id="custom-active-btn" onclick="selectTip(event,'custom')">Custom</button>
+</div>
+<input type="number" id="tip-custom" placeholder="Enter custom %" min="0" max="100" value="15" oninput="focusCustom()" inputmode="numeric">
+</div>
+<div class="group">
+<label for="people">Number of People</label>
+<input type="number" id="people" value="1" min="1" step="1" inputmode="numeric">
+</div>
+<button class="btn" onclick="calculateTip(event)">Calculate</button>
+<div class="results" id="results-box">
+<div class="res-row"><span>Tip Amount:</span><span class="res-val" id="total-tip-val">0.00</span></div>
+<div class="res-row"><span class="res-total">Total Bill:</span><span class="res-val res-total" id="total-bill-val">0.00</span></div>
+<div class="res-row" id="person-tip-row"><span>Tip per Person:</span><span class="res-val" id="person-tip-val">0.00</span></div>
+<div class="res-row" id="person-bill-row"><span>Bill per Person:</span><span class="res-val" id="person-bill-val">0.00</span></div>
+</div>
+<div id="ads" class="ad"><div id="container-e8c895e6c70ade8e4ef4a72354f42e97"></div></div>
+<div class="seo-text" id="seo-box">
+By using our professional online tip calculator, you can instantly find the exact gratuity amount for service staff in restaurants, cafes, or taxis. The built-in algorithm allows you to flawlessly split the total bill among any group of friends, taking the specified percentage into account. All mathematical calculations take place locally in your browser, ensuring the total privacy of your financial data.
+</div>
+</div>
+<script>
+let activeTip='custom';
+function selectTip(e,val){
+document.querySelectorAll('.tip-btn').forEach(btn=>btn.classList.remove('active'));
+if(val==='custom'){document.getElementById('custom-active-btn').classList.add('active');activeTip='custom'}
+else{e.target.classList.add('active');activeTip=val}
+}
+function focusCustom(){
+document.querySelectorAll('.tip-btn').forEach(btn=>btn.classList.remove('active'));
+document.getElementById('custom-active-btn').classList.add('active');activeTip='custom'}
+function showAds(){
+const c=document.getElementById('ads');
+if(!window.adScriptLoaded){
+window.atOptions={'key':'e8c895e6c70ade8e4ef4a72354f42e97','format':'iframe','height':90,'width':728,'params':{}};
+var s=document.createElement('script');s.type='text/javascript';s.async=!0;
+s.src=['https://','bagelstoppage.','com/','e8c895e6c70ade8e4ef4a72354f42e97/','invoke.js'].join('');c.appendChild(s);window.adScriptLoaded=!0
+}c.style.display='flex'}
+function calculateTip(e){
+const bill=parseFloat(document.getElementById('bill').value),people=parseInt(document.getElementById('people').value);
+let tipPercent=activeTip==='custom'?parseFloat(document.getElementById('tip-custom').value):activeTip;
+if(isNaN(bill)||bill<=0||isNaN(people)||people<=0||isNaN(tipPercent)||tipPercent<0){alert('Please enter valid data for calculation.');return}
+const totalTip=(bill*tipPercent)/100,totalBill=bill+totalTip,tipPerPerson=totalTip/people,billPerPerson=totalBill/people;
+document.getElementById('total-tip-val').innerText=totalTip.toFixed(2);
+document.getElementById('total-bill-val').innerText=totalBill.toFixed(2);
+const pTipRow=document.getElementById('person-tip-row'),pBillRow=document.getElementById('person-bill-row');
+if(people>1){
+document.getElementById('person-tip-val').innerText=tipPerPerson.toFixed(2);
+document.getElementById('person-bill-val').innerText=billPerPerson.toFixed(2);
+pTipRow.style.display='flex';pBillRow.style.display='flex';
+}else{pTipRow.style.display='none';pBillRow.style.display='none'}
+document.getElementById('results-box').style.display='block';
+document.getElementById('seo-box').style.display='block';
+showAds()
+}
+</script>
+</body>
+</html>
